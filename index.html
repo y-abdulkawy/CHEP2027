@@ -1,3 +1,5 @@
+
+    // ⚠️ استبدل هذا بالـ Web App URL الخاص بك
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
@@ -12,6 +14,8 @@
       --border: #d1d9e6;
       --error: #d32f2f;
       --success: #2e7d32;
+      --training: #2e7d32;
+      --training-light: #f0f9f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -19,23 +23,29 @@
       background: var(--bg); margin: 0; padding: 2rem 1rem; color: #1e2a3a;
     }
     .container {
-      max-width: 800px; margin: 0 auto; background: #fff;
+      max-width: 820px; margin: 0 auto; background: #fff;
       padding: 2.5rem 2rem; border-radius: 14px;
       box-shadow: 0 4px 20px rgba(26, 58, 107, .08);
     }
     header { text-align: center; margin-bottom: 2rem; }
     header h1 { color: var(--primary); margin: 0 0 .5rem; font-size: 1.6rem; }
     header p { color: #667; margin: 0; font-size: .95rem; }
+
     .section-title {
       font-size: 1.05rem; font-weight: 700; color: var(--primary);
       border-left: 4px solid var(--primary); padding-left: .6rem;
       margin: 1.8rem 0 .8rem;
+    }
+    .section-title.training-title {
+      color: var(--training);
+      border-left-color: var(--training);
     }
     .sub-title {
       font-size: .95rem; font-weight: 700; color: #2a5298;
       border-left: 3px solid #2a5298; padding-left: .6rem;
       margin: 1.4rem 0 .6rem;
     }
+
     label { display: block; margin: .9rem 0 .4rem; font-weight: 600; font-size: .93rem; }
     input, select, textarea {
       width: 100%; padding: .7rem .85rem; border: 1px solid var(--border);
@@ -51,6 +61,7 @@
     @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
     .hidden { display: none !important; }
     .required::after { content: " *"; color: var(--error); }
+
     button[type="submit"] {
       margin-top: 2rem; width: 100%; padding: 1rem;
       background: var(--primary); color: #fff; border: none;
@@ -59,15 +70,16 @@
     }
     button[type="submit"]:hover:not(:disabled) { background: var(--primary-light); }
     button[type="submit"]:disabled { background: #8899aa; cursor: not-allowed; }
+
     #message {
       margin-top: 1.2rem; padding: 1rem; border-radius: 8px;
       text-align: center; font-weight: 600; display: none;
     }
     #message.success { display: block; background: #e8f5e9; color: var(--success); border: 1px solid #a5d6a7; }
     #message.error   { display: block; background: #ffebee; color: var(--error);   border: 1px solid #ef9a9a; }
-    .note { font-size: .8rem; color: #778; margin-top: .3rem; }
+    .note { font-size: .82rem; color: #778; margin: .3rem 0 .5rem; }
 
-    /* ===== Skills checkboxes styling ===== */
+    /* ===== Skill categories ===== */
     .skills-category {
       margin-bottom: 1rem;
       padding: .9rem 1rem;
@@ -75,15 +87,22 @@
       border: 1px solid var(--border);
       border-radius: 8px;
     }
+    .skills-category.training {
+      background: var(--training-light);
+      border-color: #a5d6a7;
+    }
     .skills-category-title {
       font-weight: 700;
       color: var(--primary);
       font-size: .9rem;
       margin-bottom: .7rem;
     }
+    .skills-category.training .skills-category-title {
+      color: var(--training);
+    }
     .skills-items {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: .4rem .8rem;
     }
     .skill-check {
@@ -99,12 +118,53 @@
       transition: background .15s;
     }
     .skill-check:hover { background: #eaf1fb; }
+    .skills-category.training .skill-check:hover { background: #dcedc8; }
     .skill-check input[type="checkbox"] {
-      width: auto;
-      margin: 0;
-      cursor: pointer;
+      width: auto; margin: 0; cursor: pointer;
       accent-color: var(--primary);
     }
+    .skills-category.training .skill-check input[type="checkbox"] {
+      accent-color: var(--training);
+    }
+
+    /* ===== Add skill button + custom rows ===== */
+    .add-skill-btn {
+      margin-top: .6rem;
+      padding: .55rem 1rem;
+      background: #fff;
+      color: var(--primary);
+      border: 2px dashed var(--primary);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .88rem;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .add-skill-btn:hover { background: #eaf1fb; }
+    .add-skill-btn.training {
+      color: var(--training);
+      border-color: var(--training);
+    }
+    .add-skill-btn.training:hover { background: #dcedc8; }
+
+    .custom-skill-row {
+      display: flex;
+      gap: .5rem;
+      margin-top: .5rem;
+      align-items: center;
+    }
+    .custom-skill-row input { flex: 1; }
+    .custom-skill-row button {
+      width: auto;
+      padding: .55rem .85rem;
+      background: #ffebee;
+      color: var(--error);
+      border: 1px solid #ef9a9a;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .custom-skill-row button:hover { background: #ffcdd2; }
   </style>
 </head>
 <body>
@@ -116,6 +176,7 @@
 
     <form id="chepForm" novalidate>
 
+      <!-- ==================== PERSONAL INFORMATION ==================== -->
       <div class="section-title">Personal Information</div>
 
       <label class="required">Full Name (Arabic)</label>
@@ -143,6 +204,7 @@
       <input name="phone" required pattern="\d{11}" maxlength="11"
              inputmode="numeric" placeholder="11-digit phone number">
 
+      <!-- ==================== ACADEMIC STATUS ==================== -->
       <div class="section-title">Academic Status</div>
 
       <label class="required">Current Academic Degree</label>
@@ -153,14 +215,14 @@
         <option value="Not Registered Yet">Not Registered Yet</option>
       </select>
 
-      <!-- Master's section -->
+      <!-- Master's section (shown for Master's AND PhD) -->
       <div id="sectionMaster" class="hidden">
         <div class="sub-title">Master's Thesis Details</div>
-        <label class="required">Master's Thesis Title</label>
+        <label>Master's Thesis Title</label>
         <input name="masterTitle" placeholder="Full title of master's thesis">
         <div class="row">
           <div>
-            <label class="required">Master's Registration Month</label>
+            <label>Master's Registration Month</label>
             <select name="masterMonth">
               <option value="">— Select Month —</option>
               <option value="January">January</option>
@@ -178,31 +240,20 @@
             </select>
           </div>
           <div>
-            <label class="required">Master's Registration Year</label>
+            <label>Master's Registration Year</label>
             <select name="masterYear">
               <option value="">— Select Year —</option>
-              <option value="2005">2005</option>
-              <option value="2006">2006</option>
-              <option value="2007">2007</option>
-              <option value="2008">2008</option>
-              <option value="2009">2009</option>
-              <option value="2010">2010</option>
-              <option value="2011">2011</option>
-              <option value="2012">2012</option>
-              <option value="2013">2013</option>
-              <option value="2014">2014</option>
-              <option value="2015">2015</option>
-              <option value="2016">2016</option>
-              <option value="2017">2017</option>
-              <option value="2018">2018</option>
-              <option value="2019">2019</option>
-              <option value="2020">2020</option>
-              <option value="2021">2021</option>
-              <option value="2022">2022</option>
-              <option value="2023">2023</option>
-              <option value="2024">2024</option>
-              <option value="2025">2025</option>
-              <option value="2026">2026</option>
+              <option value="2005">2005</option><option value="2006">2006</option>
+              <option value="2007">2007</option><option value="2008">2008</option>
+              <option value="2009">2009</option><option value="2010">2010</option>
+              <option value="2011">2011</option><option value="2012">2012</option>
+              <option value="2013">2013</option><option value="2014">2014</option>
+              <option value="2015">2015</option><option value="2016">2016</option>
+              <option value="2017">2017</option><option value="2018">2018</option>
+              <option value="2019">2019</option><option value="2020">2020</option>
+              <option value="2021">2021</option><option value="2022">2022</option>
+              <option value="2023">2023</option><option value="2024">2024</option>
+              <option value="2025">2025</option><option value="2026">2026</option>
             </select>
           </div>
         </div>
@@ -213,7 +264,7 @@
         <div class="sub-title">Master's Degree Award</div>
         <div class="row">
           <div>
-            <label class="required">Master's Award Month</label>
+            <label>Master's Award Month</label>
             <select name="masterGrantMonth">
               <option value="">— Select Month —</option>
               <option value="January">January</option>
@@ -231,41 +282,30 @@
             </select>
           </div>
           <div>
-            <label class="required">Master's Award Year</label>
+            <label>Master's Award Year</label>
             <select name="masterGrantYear">
               <option value="">— Select Year —</option>
-              <option value="2005">2005</option>
-              <option value="2006">2006</option>
-              <option value="2007">2007</option>
-              <option value="2008">2008</option>
-              <option value="2009">2009</option>
-              <option value="2010">2010</option>
-              <option value="2011">2011</option>
-              <option value="2012">2012</option>
-              <option value="2013">2013</option>
-              <option value="2014">2014</option>
-              <option value="2015">2015</option>
-              <option value="2016">2016</option>
-              <option value="2017">2017</option>
-              <option value="2018">2018</option>
-              <option value="2019">2019</option>
-              <option value="2020">2020</option>
-              <option value="2021">2021</option>
-              <option value="2022">2022</option>
-              <option value="2023">2023</option>
-              <option value="2024">2024</option>
-              <option value="2025">2025</option>
-              <option value="2026">2026</option>
+              <option value="2005">2005</option><option value="2006">2006</option>
+              <option value="2007">2007</option><option value="2008">2008</option>
+              <option value="2009">2009</option><option value="2010">2010</option>
+              <option value="2011">2011</option><option value="2012">2012</option>
+              <option value="2013">2013</option><option value="2014">2014</option>
+              <option value="2015">2015</option><option value="2016">2016</option>
+              <option value="2017">2017</option><option value="2018">2018</option>
+              <option value="2019">2019</option><option value="2020">2020</option>
+              <option value="2021">2021</option><option value="2022">2022</option>
+              <option value="2023">2023</option><option value="2024">2024</option>
+              <option value="2025">2025</option><option value="2026">2026</option>
             </select>
           </div>
         </div>
 
         <div class="sub-title">PhD Thesis Details</div>
-        <label class="required">PhD Thesis Title</label>
+        <label>PhD Thesis Title</label>
         <input name="phdTitle" placeholder="Full title of PhD thesis">
         <div class="row">
           <div>
-            <label class="required">PhD Registration Month</label>
+            <label>PhD Registration Month</label>
             <select name="phdMonth">
               <option value="">— Select Month —</option>
               <option value="January">January</option>
@@ -283,39 +323,28 @@
             </select>
           </div>
           <div>
-            <label class="required">PhD Registration Year</label>
+            <label>PhD Registration Year</label>
             <select name="phdYear">
               <option value="">— Select Year —</option>
-              <option value="2005">2005</option>
-              <option value="2006">2006</option>
-              <option value="2007">2007</option>
-              <option value="2008">2008</option>
-              <option value="2009">2009</option>
-              <option value="2010">2010</option>
-              <option value="2011">2011</option>
-              <option value="2012">2012</option>
-              <option value="2013">2013</option>
-              <option value="2014">2014</option>
-              <option value="2015">2015</option>
-              <option value="2016">2016</option>
-              <option value="2017">2017</option>
-              <option value="2018">2018</option>
-              <option value="2019">2019</option>
-              <option value="2020">2020</option>
-              <option value="2021">2021</option>
-              <option value="2022">2022</option>
-              <option value="2023">2023</option>
-              <option value="2024">2024</option>
-              <option value="2025">2025</option>
-              <option value="2026">2026</option>
+              <option value="2005">2005</option><option value="2006">2006</option>
+              <option value="2007">2007</option><option value="2008">2008</option>
+              <option value="2009">2009</option><option value="2010">2010</option>
+              <option value="2011">2011</option><option value="2012">2012</option>
+              <option value="2013">2013</option><option value="2014">2014</option>
+              <option value="2015">2015</option><option value="2016">2016</option>
+              <option value="2017">2017</option><option value="2018">2018</option>
+              <option value="2019">2019</option><option value="2020">2020</option>
+              <option value="2021">2021</option><option value="2022">2022</option>
+              <option value="2023">2023</option><option value="2024">2024</option>
+              <option value="2025">2025</option><option value="2026">2026</option>
             </select>
           </div>
         </div>
       </div>
 
-      <!-- ========== SKILLS SECTION (NEW) ========== -->
+      <!-- ==================== ACQUIRED SKILLS ==================== -->
       <div class="section-title">Acquired Skills (High-Energy Physics)</div>
-      <p class="note">Select all skills you have acquired. You can also add other skills not listed below.</p>
+      <p class="note">Select all skills you have already acquired. You can also add your own.</p>
 
       <div class="skills-category">
         <div class="skills-category-title">💻 Programming &amp; Software</div>
@@ -342,7 +371,8 @@
         <div class="skills-category-title">📊 Data Analysis &amp; Statistics</div>
         <div class="skills-items">
           <label class="skill-check"><input type="checkbox" name="skills" value="Statistical Analysis"> Statistical Analysis</label>
-          <label class="skill-check"><input type="checkbox" name="skills" value="Multivariate Analysis (TMVA)"> Multivariate Analysis (TMVA)</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="RooFit"> RooFit</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="TMVA"> TMVA</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="NumPy/Pandas/SciPy"> NumPy / Pandas / SciPy</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="Likelihood Fits"> Likelihood Fits</label>
         </div>
@@ -354,6 +384,7 @@
           <label class="skill-check"><input type="checkbox" name="skills" value="scikit-learn"> scikit-learn</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="TensorFlow"> TensorFlow</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="PyTorch"> PyTorch</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Deep Learning"> Deep Learning</label>
         </div>
       </div>
 
@@ -362,7 +393,8 @@
         <div class="skills-items">
           <label class="skill-check"><input type="checkbox" name="skills" value="CMSSW (CMS)"> CMSSW (CMS)</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="Athena (ATLAS)"> Athena (ATLAS)</label>
-          <label class="skill-check"><input type="checkbox" name="skills" value="Grid/Distributed Computing"> Grid / Distributed Computing</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Grid Computing"> Grid Computing</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Docker"> Docker</label>
         </div>
       </div>
 
@@ -376,18 +408,122 @@
       </div>
 
       <div class="skills-category">
+        <div class="skills-category-title">⚛️ Physics Theory</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="Standard Model"> Standard Model</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="QCD"> QCD</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Higgs Physics"> Higgs Physics</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="BSM Physics"> BSM Physics</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
         <div class="skills-category-title">📝 Research &amp; Soft Skills</div>
         <div class="skills-items">
           <label class="skill-check"><input type="checkbox" name="skills" value="Scientific Writing"> Scientific Writing</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="LaTeX"> LaTeX</label>
           <label class="skill-check"><input type="checkbox" name="skills" value="Presentation Skills"> Presentation Skills</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Data Visualization"> Data Visualization</label>
         </div>
       </div>
 
-      <label>Other Skills (specify)</label>
-      <input name="skillsOther" placeholder="Any other skills not listed above (comma-separated)">
-      <!-- ========== END SKILLS SECTION ========== -->
+      <label>Other Acquired Skills (add your own)</label>
+      <div id="customSkillsList"></div>
+      <button type="button" id="addSkillBtn" class="add-skill-btn">+ Add another skill</button>
 
+      <!-- ==================== TRAINING NEEDS ==================== -->
+      <div class="section-title training-title">Training Needs (Skills You Want Training In)</div>
+      <p class="note">
+        Select the skills you would like the group to organize training workshops for.
+        You can also add your own training needs.
+      </p>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">💻 Programming &amp; Software</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="C++"> C++</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Python"> Python</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="ROOT"> ROOT</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Bash/Shell"> Bash / Shell</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Git/GitHub"> Git / GitHub</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">⚛️ Simulation &amp; Monte Carlo</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Geant4"> Geant4</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="PYTHIA"> PYTHIA</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Detector Simulation"> Detector Simulation</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Monte Carlo Methods"> Monte Carlo Methods</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">📊 Data Analysis &amp; Statistics</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Statistical Analysis"> Statistical Analysis</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="RooFit"> RooFit</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="TMVA"> TMVA</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="NumPy/Pandas/SciPy"> NumPy / Pandas / SciPy</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Likelihood Fits"> Likelihood Fits</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">🤖 Machine Learning</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="scikit-learn"> scikit-learn</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="TensorFlow"> TensorFlow</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="PyTorch"> PyTorch</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Deep Learning"> Deep Learning</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">🖥️ HEP Frameworks &amp; Computing</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="CMSSW (CMS)"> CMSSW (CMS)</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Athena (ATLAS)"> Athena (ATLAS)</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Grid Computing"> Grid Computing</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Docker"> Docker</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">🔬 Detector &amp; Electronics</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Detector Physics"> Detector Physics</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="DAQ Systems"> DAQ Systems</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="FPGA"> FPGA</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">⚛️ Physics Theory</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Standard Model"> Standard Model</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="QCD"> QCD</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Higgs Physics"> Higgs Physics</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="BSM Physics"> BSM Physics</label>
+        </div>
+      </div>
+
+      <div class="skills-category training">
+        <div class="skills-category-title">📝 Soft Skills</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Scientific Writing"> Scientific Writing</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="LaTeX"> LaTeX</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Presentation Skills"> Presentation Skills</label>
+          <label class="skill-check"><input type="checkbox" name="trainingNeeds" value="Data Visualization"> Data Visualization</label>
+        </div>
+      </div>
+
+      <label>Other Training Needs (add your own)</label>
+      <div id="customTrainingList"></div>
+      <button type="button" id="addTrainingBtn" class="add-skill-btn training">+ Add another training need</button>
+
+      <!-- ==================== RESEARCH & FEEDBACK ==================== -->
       <div class="section-title">Research &amp; Feedback</div>
 
       <label class="required">Current Research Topic</label>
@@ -407,9 +543,10 @@
   </div>
 
   <script>
-    // ⚠️ استبدل هذا بالـ Web App URL الخاص بك
-    const API_URL = "https://script.google.com/macros/s/XXXXXXXX/exec";
+    // ⚠️ استبدل هذا بالـ Web App URL الخاص بك (من Apps Script)
+    const API_URL = "https://script.google.com/macros/s/AKfycbxjQI8uv3k4TCLuxJB71cMfSFqu40yvQwmY-jnBs9z-vOyizilCtC5PGbxzpyp3CpVN/exec";
 
+    // ===== Degree → toggle sections =====
     const degreeSelect  = document.getElementById("degreeSelect");
     const sectionMaster = document.getElementById("sectionMaster");
     const sectionPhd    = document.getElementById("sectionPhdOnly");
@@ -427,37 +564,89 @@
       toggleSection(sectionPhd, v === "PhD");
     });
 
+    // ===== Dynamic custom skill rows (Acquired Skills) =====
+    const customSkillsList = document.getElementById("customSkillsList");
+    const addSkillBtn = document.getElementById("addSkillBtn");
+
+    function createSkillRow(container, inputClass, placeholder) {
+      const row = document.createElement("div");
+      row.className = "custom-skill-row";
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = inputClass;
+      input.placeholder = placeholder;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "✕";
+      btn.title = "Remove";
+      btn.addEventListener("click", () => row.remove());
+      row.appendChild(input);
+      row.appendChild(btn);
+      container.appendChild(row);
+      input.focus();
+    }
+
+    addSkillBtn.addEventListener("click", () =>
+      createSkillRow(customSkillsList, "custom-skill-input",
+                     "e.g. Julia, Mathematica, Neural Networks...")
+    );
+    // Start with one empty row
+    createSkillRow(customSkillsList, "custom-skill-input",
+                   "e.g. Julia, Mathematica, Neural Networks...");
+
+    // ===== Dynamic custom training rows =====
+    const customTrainingList = document.getElementById("customTrainingList");
+    const addTrainingBtn = document.getElementById("addTrainingBtn");
+
+    addTrainingBtn.addEventListener("click", () =>
+      createSkillRow(customTrainingList, "custom-training-input",
+                     "e.g. Quantum Computing, Astroparticle Physics...")
+    );
+    createSkillRow(customTrainingList, "custom-training-input",
+                   "e.g. Quantum Computing, Astroparticle Physics...");
+
+    // ===== Submit =====
     const form = document.getElementById("chepForm");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
       const msg = document.getElementById("message");
 
-      // Basic HTML validation
       if (!form.checkValidity()) { form.reportValidity(); return; }
-
-      // Build payload — handle skills checkboxes specially
-      const fd = new FormData(form);
-      const payload = Object.fromEntries(fd.entries());
-
-      // Collect all checked skills
-      const checkedSkills = fd.getAll("skills");          // array of checked values
-      const otherSkills = (fd.get("skillsOther") || "").trim();
-      if (otherSkills) checkedSkills.push(otherSkills);
-
-      // Validate: at least one skill
-      if (checkedSkills.length === 0) {
-        msg.className = "error";
-        msg.textContent = "❌ Please select at least one skill or specify other skills.";
-        return;
-      }
-      payload.skills = checkedSkills.join(", ");
-      delete payload.skillsOther;
 
       btn.disabled = true;
       btn.textContent = "Submitting...";
       msg.className = "";
       msg.textContent = "";
+
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+
+      // ----- Acquired skills -----
+      const checkedSkills = fd.getAll("skills");
+      document.querySelectorAll(".custom-skill-input").forEach(inp => {
+        const val = inp.value.trim();
+        if (val) checkedSkills.push(val);
+      });
+      if (checkedSkills.length === 0) {
+        msg.className = "error";
+        msg.textContent = "❌ Please select at least one acquired skill or add your own.";
+        btn.disabled = false;
+        btn.textContent = "Submit";
+        return;
+      }
+      payload.skills = checkedSkills.join(", ");
+
+      // ----- Training needs -----
+      const trainingNeeds = fd.getAll("trainingNeeds");
+      document.querySelectorAll(".custom-training-input").forEach(inp => {
+        const val = inp.value.trim();
+        if (val) trainingNeeds.push(val);
+      });
+      payload.trainingNeeds = trainingNeeds.join(", ");
+
+      // Remove internal-only fields
+      delete payload.skillsOther;
 
       try {
         const res = await fetch(API_URL, {
@@ -472,6 +661,13 @@
           form.reset();
           sectionMaster.classList.add("hidden");
           sectionPhd.classList.add("hidden");
+          // Reset custom rows
+          customSkillsList.innerHTML = "";
+          customTrainingList.innerHTML = "";
+          createSkillRow(customSkillsList, "custom-skill-input",
+                         "e.g. Julia, Mathematica, Neural Networks...");
+          createSkillRow(customTrainingList, "custom-training-input",
+                         "e.g. Quantum Computing, Astroparticle Physics...");
           window.scrollTo({ top: 0, behavior: "smooth" });
         } else {
           throw new Error(result.message || "Unexpected error");
