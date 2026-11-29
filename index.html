@@ -164,11 +164,33 @@
       cursor: pointer;
     }
     .custom-skill-row button:hover { background: #ffcdd2; }
+    /* ===== Logo ===== */
+    .logo-wrapper {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .logo-wrapper img {
+      max-width: 140px;
+      max-height: 140px;
+      width: auto;
+      height: auto;
+      border-radius: 50%;
+      box-shadow: 0 4px 14px rgba(26, 58, 107, .2);
+      background: #fff;
+      padding: 6px;
+      border: 2px solid var(--primary);
+    }
+    @media (max-width: 560px) {
+      .logo-wrapper img { max-width: 100px; max-height: 100px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
+      <div class="logo-wrapper">
+        <img src="CHEP.jpg" alt="Chep-Fu Research Group Logo">
+      </div>
       <h1>Chep-Fu Research Group</h1>
       <p>Member Registration Form</p>
     </header>
