@@ -19,7 +19,7 @@
       background: var(--bg); margin: 0; padding: 2rem 1rem; color: #1e2a3a;
     }
     .container {
-      max-width: 760px; margin: 0 auto; background: #fff;
+      max-width: 800px; margin: 0 auto; background: #fff;
       padding: 2.5rem 2rem; border-radius: 14px;
       box-shadow: 0 4px 20px rgba(26, 58, 107, .08);
     }
@@ -66,6 +66,45 @@
     #message.success { display: block; background: #e8f5e9; color: var(--success); border: 1px solid #a5d6a7; }
     #message.error   { display: block; background: #ffebee; color: var(--error);   border: 1px solid #ef9a9a; }
     .note { font-size: .8rem; color: #778; margin-top: .3rem; }
+
+    /* ===== Skills checkboxes styling ===== */
+    .skills-category {
+      margin-bottom: 1rem;
+      padding: .9rem 1rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .skills-category-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: .9rem;
+      margin-bottom: .7rem;
+    }
+    .skills-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: .4rem .8rem;
+    }
+    .skill-check {
+      display: flex;
+      align-items: center;
+      gap: .45rem;
+      font-weight: 500;
+      font-size: .88rem;
+      margin: 0;
+      cursor: pointer;
+      padding: .25rem .3rem;
+      border-radius: 6px;
+      transition: background .15s;
+    }
+    .skill-check:hover { background: #eaf1fb; }
+    .skill-check input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -74,15 +113,21 @@
       <h1>Chep-Fu Research Group</h1>
       <p>Member Registration Form</p>
     </header>
+
     <form id="chepForm" novalidate>
+
       <div class="section-title">Personal Information</div>
+
       <label class="required">Full Name (Arabic)</label>
       <input name="nameAr" required placeholder="الاسم الرباعي بالعربية">
+
       <label class="required">Full Name (English)</label>
       <input name="nameEn" required placeholder="Full name as in passport">
+
       <label class="required">National ID (14 digits)</label>
       <input name="nationalId" required pattern="\d{14}" maxlength="14"
              inputmode="numeric" placeholder="14-digit national ID">
+
       <div class="row">
         <div>
           <label class="required">Personal Email</label>
@@ -93,10 +138,13 @@
           <input type="email" name="universityEmail" placeholder="you@university.edu">
         </div>
       </div>
+
       <label class="required">Phone Number (11 digits)</label>
       <input name="phone" required pattern="\d{11}" maxlength="11"
              inputmode="numeric" placeholder="11-digit phone number">
+
       <div class="section-title">Academic Status</div>
+
       <label class="required">Current Academic Degree</label>
       <select name="degree" id="degreeSelect" required>
         <option value="">— Select —</option>
@@ -104,7 +152,8 @@
         <option value="PhD">PhD</option>
         <option value="Not Registered Yet">Not Registered Yet</option>
       </select>
-      <!-- Master's section: shown for Master's AND PhD -->
+
+      <!-- Master's section -->
       <div id="sectionMaster" class="hidden">
         <div class="sub-title">Master's Thesis Details</div>
         <label class="required">Master's Thesis Title</label>
@@ -158,6 +207,7 @@
           </div>
         </div>
       </div>
+
       <!-- PhD-only section -->
       <div id="sectionPhdOnly" class="hidden">
         <div class="sub-title">Master's Degree Award</div>
@@ -209,6 +259,7 @@
             </select>
           </div>
         </div>
+
         <div class="sub-title">PhD Thesis Details</div>
         <label class="required">PhD Thesis Title</label>
         <input name="phdTitle" placeholder="Full title of PhD thesis">
@@ -261,51 +312,153 @@
           </div>
         </div>
       </div>
-      <div class="section-title">Skills &amp; Research</div>
-      <label class="required">Acquired Skills</label>
-      <textarea name="skills" required
-        placeholder="Research, programming, languages, management, etc."></textarea>
+
+      <!-- ========== SKILLS SECTION (NEW) ========== -->
+      <div class="section-title">Acquired Skills (High-Energy Physics)</div>
+      <p class="note">Select all skills you have acquired. You can also add other skills not listed below.</p>
+
+      <div class="skills-category">
+        <div class="skills-category-title">💻 Programming &amp; Software</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="C++"> C++</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Python"> Python</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="ROOT"> ROOT</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Bash/Shell"> Bash / Shell</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Git/GitHub"> Git / GitHub</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="skills-category-title">⚛️ Simulation &amp; Monte Carlo</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="Geant4"> Geant4</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="PYTHIA"> PYTHIA</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="HERWIG"> HERWIG</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Detector Simulation"> Detector Simulation</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="skills-category-title">📊 Data Analysis &amp; Statistics</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="Statistical Analysis"> Statistical Analysis</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Multivariate Analysis (TMVA)"> Multivariate Analysis (TMVA)</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="NumPy/Pandas/SciPy"> NumPy / Pandas / SciPy</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Likelihood Fits"> Likelihood Fits</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="skills-category-title">🤖 Machine Learning</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="scikit-learn"> scikit-learn</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="TensorFlow"> TensorFlow</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="PyTorch"> PyTorch</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="skills-category-title">🖥️ HEP Frameworks &amp; Computing</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="CMSSW (CMS)"> CMSSW (CMS)</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Athena (ATLAS)"> Athena (ATLAS)</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Grid/Distributed Computing"> Grid / Distributed Computing</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="skills-category-title">🔬 Detector &amp; Electronics</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="Detector Physics"> Detector Physics</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="DAQ Systems"> DAQ Systems</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="FPGA"> FPGA</label>
+        </div>
+      </div>
+
+      <div class="skills-category">
+        <div class="skills-category-title">📝 Research &amp; Soft Skills</div>
+        <div class="skills-items">
+          <label class="skill-check"><input type="checkbox" name="skills" value="Scientific Writing"> Scientific Writing</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="LaTeX"> LaTeX</label>
+          <label class="skill-check"><input type="checkbox" name="skills" value="Presentation Skills"> Presentation Skills</label>
+        </div>
+      </div>
+
+      <label>Other Skills (specify)</label>
+      <input name="skillsOther" placeholder="Any other skills not listed above (comma-separated)">
+      <!-- ========== END SKILLS SECTION ========== -->
+
+      <div class="section-title">Research &amp; Feedback</div>
+
       <label class="required">Current Research Topic</label>
       <textarea name="researchTopic" required
         placeholder="Brief description of current research topic"></textarea>
-      <div class="section-title">Feedback</div>
+
       <label>Suggestions</label>
       <textarea name="suggestions" placeholder="Suggestions to improve the group"></textarea>
+
       <label>Complaints</label>
       <textarea name="complaints" placeholder="Handled confidentially"></textarea>
       <div class="note">Complaints are treated confidentially by the admin team.</div>
+
       <button type="submit" id="submitBtn">Submit</button>
       <div id="message"></div>
     </form>
   </div>
+
   <script>
-    // ⚠️ استبدل هذا بالـ Web App URL الذي نسخته من Apps Script
-    const API_URL = "https://script.google.com/macros/s/AKfycbxjQI8uv3k4TCLuxJB71cMfSFqu40yvQwmY-jnBs9z-vOyizilCtC5PGbxzpyp3CpVN/exec";
+    // ⚠️ استبدل هذا بالـ Web App URL الخاص بك
+    const API_URL = "https://script.google.com/macros/s/XXXXXXXX/exec";
+
     const degreeSelect  = document.getElementById("degreeSelect");
     const sectionMaster = document.getElementById("sectionMaster");
     const sectionPhd    = document.getElementById("sectionPhdOnly");
+
     function toggleSection(div, visible) {
       div.classList.toggle("hidden", !visible);
       div.querySelectorAll("input, select, textarea").forEach(el => {
         el.required = visible;
       });
     }
+
     degreeSelect.addEventListener("change", () => {
       const v = degreeSelect.value;
       toggleSection(sectionMaster, v === "Master's" || v === "PhD");
       toggleSection(sectionPhd, v === "PhD");
     });
+
     const form = document.getElementById("chepForm");
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("submitBtn");
       const msg = document.getElementById("message");
+
+      // Basic HTML validation
       if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      // Build payload — handle skills checkboxes specially
+      const fd = new FormData(form);
+      const payload = Object.fromEntries(fd.entries());
+
+      // Collect all checked skills
+      const checkedSkills = fd.getAll("skills");          // array of checked values
+      const otherSkills = (fd.get("skillsOther") || "").trim();
+      if (otherSkills) checkedSkills.push(otherSkills);
+
+      // Validate: at least one skill
+      if (checkedSkills.length === 0) {
+        msg.className = "error";
+        msg.textContent = "❌ Please select at least one skill or specify other skills.";
+        return;
+      }
+      payload.skills = checkedSkills.join(", ");
+      delete payload.skillsOther;
+
       btn.disabled = true;
       btn.textContent = "Submitting...";
       msg.className = "";
       msg.textContent = "";
-      const payload = Object.fromEntries(new FormData(form).entries());
+
       try {
         const res = await fetch(API_URL, {
           method: "POST",
