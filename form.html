@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chep-Fu Research Group — Registration Form</title>
+  <style>
+    :root {
+      --primary: #1a3a6b;
+      --primary-light: #2a5298;
+      --bg: #f5f7fa;
+      --border: #d1d9e6;
+      --error: #d32f2f;
+      --success: #2e7d32;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg); margin: 0; padding: 2rem 1rem; color: #1e2a3a;
+    }
+    .container {
+      max-width: 760px; margin: 0 auto; background: #fff;
+      padding: 2.5rem 2rem; border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(26, 58, 107, .08);
+    }
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { color: var(--primary); margin: 0 0 .5rem; font-size: 1.6rem; }
+    header p { color: #667; margin: 0; font-size: .95rem; }
+    .section-title {
+      font-size: 1.05rem; font-weight: 700; color: var(--primary);
+      border-left: 4px solid var(--primary); padding-left: .6rem;
+      margin: 1.8rem 0 .8rem;
+    }
+    .sub-title {
+      font-size: .95rem; font-weight: 700; color: #2a5298;
+      border-left: 3px solid #2a5298; padding-left: .6rem;
+      margin: 1.4rem 0 .6rem;
+    }
+    label { display: block; margin: .9rem 0 .4rem; font-weight: 600; font-size: .93rem; }
+    input, select, textarea {
+      width: 100%; padding: .7rem .85rem; border: 1px solid var(--border);
+      border-radius: 8px; font-family: inherit; font-size: .95rem;
+      background: #fff; transition: border-color .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(26,58,107,.1);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+    .hidden { display: none !important; }
+    .required::after { content: " *"; color: var(--error); }
+    button[type="submit"] {
+      margin-top: 2rem; width: 100%; padding: 1rem;
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 9px; font-size: 1.05rem; font-weight: 600;
+      cursor: pointer; transition: background .2s;
+    }
+    button[type="submit"]:hover:not(:disabled) { background: var(--primary-light); }
+    button[type="submit"]:disabled { background: #8899aa; cursor: not-allowed; }
+    #message {
+      margin-top: 1.2rem; padding: 1rem; border-radius: 8px;
+      text-align: center; font-weight: 600; display: none;
+    }
+    #message.success { display: block; background: #e8f5e9; color: var(--success); border: 1px solid #a5d6a7; }
+    #message.error   { display: block; background: #ffebee; color: var(--error);   border: 1px solid #ef9a9a; }
+    .note { font-size: .8rem; color: #778; margin-top: .3rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Chep-Fu Research Group</h1>
+      <p>Member Registration Form</p>
+    </header>
+
+    <form id="chepForm" novalidate>
+
+      <div class="section-title">Personal Information</div>
+
+      <label class="required">Full Name (Arabic)</label>
+      <input name="nameAr" required placeholder="الاسم الرباعي بالعربية">
+
+      <label class="required">Full Name (English)</label>
+      <input name="nameEn" required placeholder="Full name as in passport">
+
+      <label class="required">National ID (14 digits)</label>
+      <input name="nationalId" required pattern="\d{14}" maxlength="14"
+             inputmode="numeric" placeholder="14-digit national ID">
+
+      <div class="row">
+        <div>
+          <label class="required">Personal Email</label>
+          <input type="email" name="personalEmail" required placeholder="you@example.com">
+        </div>
+        <div>
+          <label>University Email (if any)</label>
+          <input type="email" name="universityEmail" placeholder="you@university.edu">
+        </div>
+      </div>
+
+      <label class="required">Phone Number (11 digits)</label>
+      <input name="phone" required pattern="\d{11}" maxlength="11"
+             inputmode="numeric" placeholder="11-digit phone number">
+
+      <div class="section-title">Academic Status</div>
+
+      <label class="required">Current Academic Degree</label>
+      <select name="degree" id="degreeSelect" required>
+        <option value="">— Select —</option>
+        <option value="Master's">Master's</option>
+        <option value="PhD">PhD</option>
+        <option value="Not Registered Yet">Not Registered Yet</option>
+      </select>
+
+      <!-- Master's section: shown for Master's AND PhD -->
+      <div id="sectionMaster" class="hidden">
+        <div class="sub-title">Master's Thesis Details</div>
+        <label class="required">Master's Thesis Title</label>
+        <input name="masterTitle" placeholder="Full title of master's thesis">
+        <div class="row">
+          <div>
+            <label class="required">Master's Registration Month</label>
+            <select name="masterMonth">
+              <option value="">— Select Month —</option>
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div>
+            <label class="required">Master's Registration Year</label>
+            <select name="masterYear">
+              <option value="">— Select Year —</option>
+              <option value="2005">2005</option>
+              <option value="2006">2006</option>
+              <option value="2007">2007</option>
+              <option value="2008">2008</option>
+              <option value="2009">2009</option>
+              <option value="2010">2010</option>
+              <option value="2011">2011</option>
+              <option value="2012">2012</option>
+              <option value="2013">2013</option>
+              <option value="2014">2014</option>
+              <option value="2015">2015</option>
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- PhD-only section -->
+      <div id="sectionPhdOnly" class="hidden">
+        <div class="sub-title">Master's Degree Award</div>
+        <div class="row">
+          <div>
+            <label class="required">Master's Award Month</label>
+            <select name="masterGrantMonth">
+              <option value="">— Select Month —</option>
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div>
+            <label class="required">Master's Award Year</label>
+            <select name="masterGrantYear">
+              <option value="">— Select Year —</option>
+              <option value="2005">2005</option>
+              <option value="2006">2006</option>
+              <option value="2007">2007</option>
+              <option value="2008">2008</option>
+              <option value="2009">2009</option>
+              <option value="2010">2010</option>
+              <option value="2011">2011</option>
+              <option value="2012">2012</option>
+              <option value="2013">2013</option>
+              <option value="2014">2014</option>
+              <option value="2015">2015</option>
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-title">PhD Thesis Details</div>
+        <label class="required">PhD Thesis Title</label>
+        <input name="phdTitle" placeholder="Full title of PhD thesis">
+        <div class="row">
+          <div>
+            <label class="required">PhD Registration Month</label>
+            <select name="phdMonth">
+              <option value="">— Select Month —</option>
+              <option value="January">January</option>
+              <option value="February">February</option>
+              <option value="March">March</option>
+              <option value="April">April</option>
+              <option value="May">May</option>
+              <option value="June">June</option>
+              <option value="July">July</option>
+              <option value="August">August</option>
+              <option value="September">September</option>
+              <option value="October">October</option>
+              <option value="November">November</option>
+              <option value="December">December</option>
+            </select>
+          </div>
+          <div>
+            <label class="required">PhD Registration Year</label>
+            <select name="phdYear">
+              <option value="">— Select Year —</option>
+              <option value="2005">2005</option>
+              <option value="2006">2006</option>
+              <option value="2007">2007</option>
+              <option value="2008">2008</option>
+              <option value="2009">2009</option>
+              <option value="2010">2010</option>
+              <option value="2011">2011</option>
+              <option value="2012">2012</option>
+              <option value="2013">2013</option>
+              <option value="2014">2014</option>
+              <option value="2015">2015</option>
+              <option value="2016">2016</option>
+              <option value="2017">2017</option>
+              <option value="2018">2018</option>
+              <option value="2019">2019</option>
+              <option value="2020">2020</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Skills &amp; Research</div>
+
+      <label class="required">Acquired Skills</label>
+      <textarea name="skills" required
+        placeholder="Research, programming, languages, management, etc."></textarea>
+
+      <label class="required">Current Research Topic</label>
+      <textarea name="researchTopic" required
+        placeholder="Brief description of current research topic"></textarea>
+
+      <div class="section-title">Feedback</div>
+
+      <label>Suggestions</label>
+      <textarea name="suggestions" placeholder="Suggestions to improve the group"></textarea>
+
+      <label>Complaints</label>
+      <textarea name="complaints" placeholder="Handled confidentially"></textarea>
+      <div class="note">Complaints are treated confidentially by the admin team.</div>
+
+      <button type="submit" id="submitBtn">Submit</button>
+      <div id="message"></div>
+    </form>
+  </div>
+
+  <script>
+    // ⚠️ استبدل هذا بالـ Web App URL الذي نسخته من Apps Script
+    const API_URL = "https://script.google.com/macros/s/XXXXXXXX/exec";
+
+    const degreeSelect  = document.getElementById("degreeSelect");
+    const sectionMaster = document.getElementById("sectionMaster");
+    const sectionPhd    = document.getElementById("sectionPhdOnly");
+
+    function toggleSection(div, visible) {
+      div.classList.toggle("hidden", !visible);
+      div.querySelectorAll("input, select, textarea").forEach(el => {
+        el.required = visible;
+      });
+    }
+
+    degreeSelect.addEventListener("change", () => {
+      const v = degreeSelect.value;
+      toggleSection(sectionMaster, v === "Master's" || v === "PhD");
+      toggleSection(sectionPhd, v === "PhD");
+    });
+
+    const form = document.getElementById("chepForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const msg = document.getElementById("message");
+
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      msg.className = "";
+      msg.textContent = "";
+
+      const payload = Object.fromEntries(new FormData(form).entries());
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (result.status === "success") {
+          msg.className = "success";
+          msg.textContent = "✅ Your data has been submitted successfully. Thank you!";
+          form.reset();
+          sectionMaster.classList.add("hidden");
+          sectionPhd.classList.add("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          throw new Error(result.message || "Unexpected error");
+        }
+      } catch (err) {
+        msg.className = "error";
+        msg.textContent = "❌ " + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Submit";
+      }
+    });
+  </script>
+</body>
+</html>
